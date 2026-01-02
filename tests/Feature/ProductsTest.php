@@ -41,3 +41,29 @@ test('paginated products table doesnt contain 11th record', function () {
                              return $collection->doesntContain($lastProduct);
                          });
 });
+
+test('admin can see products create button', function () {
+    asAdmin()
+        ->get('/products')
+        ->assertStatus(200)
+        ->assertSee('Add new product');
+});
+
+test('non admin cannot see products create button', function () {
+    actingAs($this->user)
+        ->get('/products')
+        ->assertStatus(200)
+        ->assertDontSee('Add new product');
+});
+
+test('admin can access product create page', function () {
+    asAdmin()
+        ->get('/products/create')
+        ->assertStatus(200);
+});
+
+test('non admin cannot access product create page', function () {
+    actingAs($this->user)
+        ->get('/products/create')
+        ->assertStatus(403);
+});
