@@ -19,7 +19,7 @@ Route::middleware('auth')->group(function () {
              ->name('products.store');
         Route::get('products/{product}/edit', [ProductController::class, 'edit'])
              ->name('products.edit');
-        Route::put('products/{products}', [ProductController::class, 'update'])
+        Route::put('products/{product}', [ProductController::class, 'update'])
              ->name('products.update');
     });
 });
