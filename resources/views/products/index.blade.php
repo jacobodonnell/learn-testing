@@ -54,6 +54,15 @@
                                                class="bg-gray-800 hover:bg-blue-900 transition duration-500 text-white text-xs py-2 px-4 rounded-md uppercase font-semibold inline-block">
                                                 Edit
                                             </a>
+                                            <form action="{{ route('products.destroy', $product) }}" method="POST"
+                                                  class="inline-block">
+                                                @csrf
+                                                @method('DELETE')
+                                                <x-primary-button onclick="return confirm('Are you sure')"
+                                                                  class="bg-red-600 text-white">
+                                                    Delete
+                                                </x-primary-button>
+                                            </form>
                                         </td>
                                     @endif
                                 </tr>
