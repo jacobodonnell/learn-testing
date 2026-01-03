@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProductRequest;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class ProductController extends Controller
 {
@@ -14,11 +16,15 @@ class ProductController extends Controller
         return view('products.index', compact('products'));
     }
 
-    public function create()
+    public function store(StoreProductRequest $request): RedirectResponse
     {
+        Product::create($request->validated());
+
+        return redirect()->route('products.index');
     }
 
-    public function store()
+    public function create(): View
     {
+        return view('products.create');
     }
 }
