@@ -17,6 +17,10 @@ Route::middleware('auth')->group(function () {
              ->name('products.create');
         Route::post('products', [ProductController::class, 'store'])
              ->name('products.store');
+        Route::get('products/{product}/edit', [ProductController::class, 'edit'])
+             ->name('products.edit');
+        Route::put('products/{products}', [ProductController::class, 'update'])
+             ->name('products.update');
     });
 });
 
