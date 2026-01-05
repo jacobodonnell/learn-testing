@@ -134,7 +134,7 @@ test('api product store successful', function () {
     postJson('/api/products', $product)
         ->assertStatus(201)
         ->assertJson($product);
-});
+})->group('api');
 
 test('api product invalid store returns error', function () {
     $product = [
@@ -144,4 +144,4 @@ test('api product invalid store returns error', function () {
 
     postJson('/api/products', $product)
         ->assertStatus(422);
-});
+})->group('api');
